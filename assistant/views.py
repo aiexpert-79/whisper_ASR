@@ -1,4 +1,3 @@
-# importing render and redirect
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import openai
@@ -6,7 +5,6 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-# loading the API key from the .env file
 openai.api_key = os.environ.get("OPENAI_API_KEY")
 # this is the home view for handling home page logic
 
@@ -61,7 +59,6 @@ def home(request):
             # append the response to the messages list
             request.session['messages'].append({"role": "assistant", "content": reply})
             print(request.session['messages'])
-            print("------------------------------------------")
 
             request.session.modified = True
             # redirect to the home page
